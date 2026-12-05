@@ -27,6 +27,7 @@ try
 		[PSCustomObject] @{Name = 'ae7_104'; PluginPlace = 'SKSE/Plugins'}
 		[PSCustomObject] @{Name = 'ae7_99'; PluginPlace = 'SKSE/Plugins'}
 		[PSCustomObject] @{Name = 'ae1170'; PluginPlace = 'SKSE/Plugins'}
+		[PSCustomObject] @{Name = 'ae1170_skse226'; PluginPlace = 'SKSE/Plugins'}
 		[PSCustomObject] @{Name = 'ae1130'; PluginPlace = 'SKSE/Plugins'}
 		[PSCustomObject] @{Name = 'ae640'; PluginPlace = 'SKSE/Plugins'}
 		[PSCustomObject] @{Name = 'ae353'; PluginPlace = 'SKSE/Plugins'}

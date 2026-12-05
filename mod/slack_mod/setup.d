@@ -1258,7 +1258,7 @@ else static if (targetedGameArchetype == GameArchetype.vr)
 {
 	__gshared wchar[205] outdatedSKSEVersionMessage = "Version 2.0.xx of SKSE has been detected. This version of SKSE is out-of-date and is not supported by the Save & Load Accelerator for SKSE Cosaves (S.L.A.C.K.).\r\n\r\nPlease update to version 2.0.12 of SKSE.\0";
 }
-else static if (targetedGameArchetype == GameArchetype.ae1170)
+else static if ((targetedGameArchetype == GameArchetype.ae1170) && (targetedSKSETag == "ae1170"))
 {
 	__gshared wchar[203] outdatedSKSEVersionMessage = "Version 2.2.x of SKSE has been detected. This version of SKSE is out-of-date and is not supported by the Save & Load Accelerator for SKSE Cosaves (S.L.A.C.K.).\r\n\r\nPlease update to version 2.2.8 of SKSE.\0";
 }

@@ -24,5 +24,17 @@ enum GameArchetype : ubyte
 enum GameArchetype targetedGameArchetype = __traits(getMember, GameArchetype, targetedGameTag);
 
 
+/+ The tag used for SKSE-specific offsets and versioning, which differs from `targetedGameTag`
+   only when more than one version of SKSE is supported for a version of the game. +/
+static if (is(typeof(targetedSKSEOverrideTag) : string))
+{
+	enum string targetedSKSETag = targetedSKSEOverrideTag;
+}
+else
+{
+	enum string targetedSKSETag = targetedGameTag;
+}
+
+
 enum immutable(Char[]) targetedGameVersionFriendlyString (Char) = targetedGameVersionString[0 .. $ - 2];
 

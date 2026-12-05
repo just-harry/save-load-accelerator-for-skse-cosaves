@@ -143,6 +143,11 @@ try
 					ExportsDef = "$SourceBase/slack_mod/Save&LoadAcceleratorForSKSECosaves-SKSEPreloader.def"
 				}
 				[PSCustomObject] @{
+					Name = 'ae1170_skse226'
+					Files = "$SourceBase/game/target_ae1170_skse226.d"
+					ExportsDef = "$SourceBase/slack_mod/Save&LoadAcceleratorForSKSECosaves-SKSELoader.def"
+				}
+				[PSCustomObject] @{
 					Name = 'ae1130'
 					Files = "$SourceBase/game/target_ae1130.d"
 					ExportsDef = "$SourceBase/slack_mod/Save&LoadAcceleratorForSKSECosaves-SKSELoader.def"

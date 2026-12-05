@@ -1,0 +1,83 @@
+name: Build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    defaults:
+      run:
+        shell: pwsh
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install LDC
+        uses: dlang-community/setup-dlang@v2
+        with:
+          compiler: ldc-latest
+
+      - name: Set up the MSVC environment (for rc, the Windows SDK, and vcruntime.lib)
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      # LDC and clang emit LLVM bitcode which lld-link links with LTO,
+      # so clang and lld-link have to match the LLVM version LDC was built against.
+      - name: Install a matching LLVM
+        run: |
+          $ldcVersion = ldc2 --version | Out-String
+          Write-Host $ldcVersion
+          if ($ldcVersion -notmatch 'LLVM (\d+\.\d+\.\d+)') { throw 'Could not determine the LLVM version of LDC.' }
+          $llvmVersion = $Matches[1]
+          Write-Host "Installing LLVM $llvmVersion"
+          choco install llvm --version=$llvmVersion --allow-downgrade -y --no-progress
+          if ($LASTEXITCODE -ne 0) { throw "Installing LLVM $llvmVersion failed." }
+          "C:\Program Files\LLVM\bin" | Out-File -Append -Encoding utf8 $env:GITHUB_PATH
+
+      - name: Provide 7za
+        run: |
+          $shims = "$env:RUNNER_TEMP\shims"
+          New-Item -ItemType Directory -Force -Path $shims > $null
+          Set-Content -Path "$shims\7za.cmd" -Value '@"C:\Program Files\7-Zip\7z.exe" %*'
+          $shims | Out-File -Append -Encoding utf8 $env:GITHUB_PATH
+
+      - name: Show tool versions
+        run: |
+          ldc2 --version
+          clang++ --version
+          lld-link --version
+          Get-Command rc, 7za | Format-Table Name, Source
+
+      - name: Build
+        run: ./build.ps1
+
+      - name: Check that every variant was built
+        run: |
+          $missing = Get-ChildItem build/release -Directory | Where-Object {
+            -not (Test-Path -LiteralPath (Join-Path $_.FullName '!!!!!!!##$Save&LoadAcceleratorForSKSECosaves.dll'))
+          }
+          if ($missing) { throw "Variants without a DLL: $($missing.Name -join ', ')" }
+          Get-ChildItem build/release -Recurse -Filter *.dll | Format-Table FullName, Length
+
+      - name: Package
+        run: ./package.ps1
+
+      - name: Upload the AE 1.6.1170 / SKSE 2.2.6 package
+        uses: actions/upload-artifact@v4
+        with:
+          name: SLACK-ae1170_skse226
+          path: package/release/ae1170_skse226/
+
+      - name: Upload all packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: SLACK-all-packages
+          path: package/release/*.zip

@@ -6,7 +6,17 @@ module skse64.hacks.versioning;
 import game;
 
 
-static if (targetedGameArchetype == GameArchetype.ae7_104)
+static if (targetedSKSETag == "ae1170_skse226")
+{
+	enum uint expectedSKSE64Version = 0x02_02_006_0;
+	enum string defaultSKSE64DLLName = "skse64_1_6_1170.dll";
+	enum string expectedSKSE64VersionString = "2.2.6";
+
+	enum uint expectedPapyrusUtilTimeDateStamp = 0x65A9FC3A;
+	enum uint expectedPapyrusUtilVersion = 4_6;
+	enum string expectedPapyrusUtilVersionString = "AE SE 4.6";
+}
+else static if (targetedGameArchetype == GameArchetype.ae7_104)
 {
 	enum uint expectedSKSE64Version = 0x02_03_001_0;
 	enum string defaultSKSE64DLLName = "skse64_1_7_104.dll";
